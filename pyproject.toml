@@ -1,0 +1,69 @@
+[project]
+name = "deckforge"
+version = "0.1.0"
+description = "Beautiful presentations from plain text. For people who don't know PowerPoint."
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Deckforge" }]
+
+dependencies = [
+    # Web
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.20", # form uploads
+    "itsdangerous>=2.2", # signed session cookies
+    # Persistence
+    "sqlmodel>=0.0.22",
+    "aiosqlite>=0.20",
+    # Auth
+    "passlib[argon2]>=1.7.4",
+    # Rendering
+    "python-pptx>=1.0",
+    "lxml>=5.3",
+    "pillow>=11.0",
+    # AI
+    "httpx>=0.28",
+    "anthropic>=0.40",
+    # Payments
+    "stripe>=11.0",
+    # Ops
+    "structlog>=24.4",
+    "pydantic-settings>=2.6",
+    "greenlet>=3.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28",  # for TestClient
+]
+
+[project.scripts]
+deckforge = "deckforge.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deckforge"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

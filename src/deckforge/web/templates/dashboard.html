@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Deckforge{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <div class="dashboard-head">
+    <h2>Your decks</h2>
+    <a href="/app/new" class="btn-primary">New deck</a>
+  </div>
+  {% if user.plan == 'free' %}
+  <div class="banner">
+    <strong>Free plan</strong> · 3 decks/month, watermarked. <a href="/pricing">Upgrade to Pro</a> for AI-written content and watermark-free downloads.
+  </div>
+  {% endif %}
+  {% if decks %}
+    <ul class="deck-list">
+      {% for deck in decks %}
+        <li>
+          <a href="/app/d/{{ deck.id }}">
+            <strong>{{ deck.title }}</strong>
+            <span class="meta">{{ deck.slide_ir.slides | length }} slides · {{ deck.created_at.strftime('%b %d, %Y') }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">No decks yet. <a href="/app/new">Make your first one</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

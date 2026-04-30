@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}New deck — Deckforge{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <h2>New deck</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/app/new" enctype="multipart/form-data">
+    <label>Title (optional)
+      <input type="text" name="title" placeholder="Q4 Strategy Review">
+    </label>
+
+    <label>Headline (optional)
+      <input type="text" name="headline" placeholder="A quarter that changed everything." maxlength="120">
+    </label>
+    <p class="fineprint">A short, sharp sentence for your title slide. If blank, we'll use your title above.</p>
+
+    <label>Presenter (optional)
+      <input type="text" name="presenter" placeholder="Jane Doe · CEO" maxlength="80">
+    </label>
+    <p class="fineprint">Shows on the title slide. Format suggestion: "Name · Role".</p>
+
+    <label>Brief or outline
+      <textarea name="brief" rows="14" required placeholder="# Your deck title
+
+## Opening slide title
+- one bullet
+- another bullet
+
+## Section title
+
+## Another slide
+- bullets here">
+</textarea>
+    </label>
+    <p class="fineprint">Use markdown headings (## Slide title) and dashes (- bullet) for the cleanest results. On Pro, you can also paste a short brief and we'll write the slides for you.</p>
+
+    <fieldset>
+      <legend>Brand</legend>
+      <div class="palette-grid" role="radiogroup" aria-label="Color palette">
+        <label class="palette-option">
+          <input type="radio" name="palette" value="indigo" checked>
+          <span class="swatches">
+            <span style="background:#6366F1"></span>
+            <span style="background:#EC4899"></span>
+          </span>
+          <span class="palette-name">Indigo + Pink</span>
+        </label>
+        <label class="palette-option">
+          <input type="radio" name="palette" value="purple">
+          <span class="swatches">
+            <span style="background:#7C3AED"></span>
+            <span style="background:#06B6D4"></span>
+          </span>
+          <span class="palette-name">Purple + Cyan</span>
+        </label>
+        <label class="palette-option">
+          <input type="radio" name="palette" value="orange">
+          <span class="swatches">
+            <span style="background:#F97316"></span>
+            <span style="background:#FACC15"></span>
+          </span>
+          <span class="palette-name">Sunset</span>
+        </label>
+        <label class="palette-option">
+          <input type="radio" name="palette" value="teal">
+          <span class="swatches">
+            <span style="background:#14B8A6"></span>
+            <span style="background:#3B82F6"></span>
+          </span>
+          <span class="palette-name">Teal + Blue</span>
+        </label>
+        <label class="palette-option">
+          <input type="radio" name="palette" value="rose">
+          <span class="swatches">
+            <span style="background:#E11D48"></span>
+            <span style="background:#F59E0B"></span>
+          </span>
+          <span class="palette-name">Rose + Amber</span>
+        </label>
+        <label class="palette-option">
+          <input type="radio" name="palette" value="black">
+          <span class="swatches">
+            <span style="background:#000000"></span>
+            <span style="background:#6366F1"></span>
+          </span>
+          <span class="palette-name">Vercel Black</span>
+        </label>
+        <label class="palette-option">
+          <input type="radio" name="palette" value="forest">
+          <span class="swatches">
+            <span style="background:#059669"></span>
+            <span style="background:#10B981"></span>
+          </span>
+          <span class="palette-name">Forest</span>
+        </label>
+        <label class="palette-option">
+          <input type="radio" name="palette" value="slate">
+          <span class="swatches">
+            <span style="background:#475569"></span>
+            <span style="background:#0EA5E9"></span>
+          </span>
+          <span class="palette-name">Corporate Slate</span>
+        </label>
+      </div>
+
+      <details class="advanced">
+        <summary>Use custom hex colors</summary>
+        <div class="row">
+          <label>Primary <input type="text" name="primary_custom" pattern="[0-9A-Fa-f]{6}" placeholder="6366F1"></label>
+          <label>Secondary <input type="text" name="secondary_custom" pattern="[0-9A-Fa-f]{6}" placeholder="EC4899"></label>
+          <label>Background <input type="text" name="background_custom" pattern="[0-9A-Fa-f]{6}" placeholder="FAFAFA"></label>
+        </div>
+        <p class="fineprint">Leave blank to use the selected palette above.</p>
+      </details>
+      <input type="hidden" name="head_family" value="Inter">
+      <input type="hidden" name="body_family" value="Inter">
+      <label>Personality
+        <select name="personality">
+          <option value="confident_corporate">Confident · Corporate</option>
+          <option value="calm_editorial">Calm · Editorial</option>
+          <option value="energetic_startup" selected>Energetic · Startup</option>
+          <option value="bold_editorial">Bold · Editorial</option>
+        </select>
+      </label>
+      <label>Logo (optional)
+        <input type="file" name="logo" accept="image/png,image/jpeg">
+      </label>
+      <p class="fineprint">PNG with transparent background works best. We'll show your logo in the corner of content slides.</p>
+      {% if user.logo_path %}
+        <p class="fineprint">Currently using your saved logo. Upload a new one to replace it, or leave blank to keep using it.</p>
+      {% endif %}
+    </fieldset>
+
+    <button type="submit" class="btn-primary">Generate deck</button>
+  </form>
+</div>
+{% endblock %}

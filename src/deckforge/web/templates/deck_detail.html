@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ deck.title }} — Deckforge{% endblock %}
+{% block content %}
+<div class="deck-detail">
+  <div class="deck-head">
+    <h2>{{ deck.title }}</h2>
+    <a href="/app/d/{{ deck.id }}/download" class="btn-primary">Download .pptx</a>
+  </div>
+  <p class="meta">{{ deck.slide_ir.slides | length }} slides · created {{ deck.created_at.strftime('%b %d, %Y') }}</p>
+  {% if user.plan != 'pro' %}
+    <p class="fineprint">Your download will include a discreet watermark. <a href="/pricing">Upgrade to Pro</a> to remove it.</p>
+  {% endif %}
+
+  <h3>Slides</h3>
+  <ol class="slide-list">
+    {% for slide in deck.slide_ir.slides %}
+      <li>
+        <span class="kind">{{ slide.kind }}</span>
+        <span class="headline">
+          {{ slide.headline if slide.headline is defined else slide.title if slide.title is defined else slide.value if slide.value is defined else slide.quote if slide.quote is defined else '' }}
+        </span>
+      </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

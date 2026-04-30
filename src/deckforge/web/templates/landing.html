@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Deckforge — beautiful presentations from plain text{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Beautiful decks. Without PowerPoint.</h1>
+  <p class="lede">Type an outline, pick your colors, download a polished .pptx. No design skills, no template hunting, no fiddling with text boxes at midnight.</p>
+  <div class="cta-row">
+    <a href="/signup" class="btn-primary">Start free</a>
+    <a href="/pricing" class="btn-secondary">See pricing</a>
+  </div>
+  <p class="fineprint">3 free decks per month, no credit card required.</p>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Outline in, deck out</h3>
+    <p>Paste a markdown outline. Get a deck back. We handle layout, hierarchy, type, and color.</p>
+  </div>
+  <div class="feature">
+    <h3>Your brand, applied</h3>
+    <p>Two colors, your fonts, your logo. Save brand presets and reuse them on every deck.</p>
+  </div>
+  <div class="feature">
+    <h3>Editable .pptx</h3>
+    <p>Download a real PowerPoint file. Edit it anywhere, share it with anyone, no lock-in.</p>
+  </div>
+</section>
+{% endblock %}

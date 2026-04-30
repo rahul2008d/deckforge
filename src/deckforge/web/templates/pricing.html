@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Pricing — Deckforge{% endblock %}
+{% block content %}
+<section class="pricing">
+  <h2>Simple pricing</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <p class="price">$0</p>
+      <ul>
+        <li>3 decks per month</li>
+        <li>Outline-to-deck (you write the content)</li>
+        <li>All 9 slide layouts</li>
+        <li>Editable .pptx download</li>
+        <li>Watermark on exports</li>
+      </ul>
+      {% if not user %}
+        <a href="/signup" class="btn-secondary">Sign up free</a>
+      {% endif %}
+    </div>
+    <div class="plan featured">
+      <h3>Pro</h3>
+      <p class="price">$12<span>/mo</span></p>
+      <ul>
+        <li>200 decks per month</li>
+        <li>AI writes the deck from a short brief</li>
+        <li>All 9 slide layouts</li>
+        <li>Editable .pptx download</li>
+        <li><strong>No watermark</strong></li>
+        <li>Save unlimited brand presets</li>
+      </ul>
+      {% if user %}
+        <form method="post" action="/billing/checkout">
+          <input type="hidden" name="plan" value="monthly">
+          <button type="submit" class="btn-primary">Upgrade to Pro</button>
+        </form>
+      {% else %}
+        <a href="/signup" class="btn-primary">Get started</a>
+      {% endif %}
+      <p class="fineprint">Or $99/year — save $45.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
